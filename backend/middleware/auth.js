@@ -12,9 +12,12 @@ exports.isAuthenticatedUser = catchAsyncErrors(async (req, res, next) => {
   try {
     const decodedData = jwt.verify(token, process.env.JWT_SECRET);
     req.user = await User.findById(decodedData.id);
+    if (!req.user) {
+      return next(new ErrorHander("User not found", 401));
+    }
     next();
   } catch (err) {
-    res.status(401).json({ msg: "token is not valid " });
+    return next(new ErrorHander("Token is not valid", 401));
   }
 });
 
