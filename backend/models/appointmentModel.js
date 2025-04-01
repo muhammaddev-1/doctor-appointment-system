@@ -14,7 +14,6 @@ const appointmentSchema = new mongoose.Schema(
     },
     patientName: {
       type: String,
-      required: true,
       required: [true, "Enter patient name"],
     },
     fatherName: {
