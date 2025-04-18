@@ -19,7 +19,8 @@ app.use(cookieParser());
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 
-app.use(cors({ origin: true, credentials: true }));
+const allowedOrigins = process.env.CLIENT_URL || true;
+app.use(cors({ origin: allowedOrigins, credentials: true }));
 
 app.use(express.static("public"));
 // .....Routes imports
