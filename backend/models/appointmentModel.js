@@ -26,6 +26,7 @@ const appointmentSchema = new mongoose.Schema(
     },
     description: {
       type: String,
+      maxlength: [500, "Description cannot exceed 500 characters"],
     },
     status: {
       type: String,
