@@ -20,6 +20,29 @@
 
  A complete full stack web application
 
+## Setup
+
+```bash
+# Install backend dependencies
+cd backend && npm install
+
+# Install client dependencies
+cd ../client && npm install
+
+# Start backend
+cd ../backend && npm run dev
+
+# Start client
+cd ../client && npm start
+```
+
+Create a `.env` file in `/backend` with:
+```
+MONGODB_URI=your_mongo_uri
+JWT_SECRET=your_secret
+CLIENT_URL=http://localhost:3000
+```
+
 ## Demo
 - https://next-dr.vercel.app/
 
